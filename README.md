@@ -1,70 +1,123 @@
-# Getting Started with Create React App
+# 🏥 Secure Healthcare Portal
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A passwordless healthcare portal using **WebAuthn (FIDO2)** for biometric authentication.
 
-## Available Scripts
+## 👨‍🎓 Project Details
 
-In the project directory, you can run:
+- **Student:** W.N.S Weerakkodi
+- **Registration:** SBUC/BSC/CY/SL/23/SITC/0000134
+- **Course:** IT 3306/CS 3306 - Individual Project
+- **Institution:** Science and Information Technology City Campus
 
-### `npm start`
+## 🎯 Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- ✅ **Passwordless Authentication** using WebAuthn
+- 🔐 **Biometric Login** (Fingerprint/FaceID/Windows Hello)
+- 🏥 **Patient Dashboard** with medical records
+- 🔒 **JWT-based Session Management**
+- 📱 **Responsive Design** (Desktop & Mobile)
+- 🛡️ **Protection against** phishing, credential stuffing
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠️ Technology Stack
 
-### `npm test`
+### Backend
+- Node.js + Express.js
+- PostgreSQL Database
+- @simplewebauthn/server (WebAuthn)
+- JWT (jsonwebtoken)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Frontend
+- React.js 18
+- @simplewebauthn/browser
+- React Router DOM
+- Axios
 
-### `npm run build`
+## 📁 Project Structure
+```
+healthcare-portal/
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── routes/
+│   ├── .env
+│   └── server.js
+└── frontend/
+    ├── src/
+    │   ├── components/
+    │   ├── services/
+    │   └── App.js
+    └── package.json
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🚀 Installation & Setup
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Prerequisites
+- Node.js (v18+)
+- PostgreSQL (v12+)
+- Modern browser with WebAuthn support
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Backend Setup
+```bash
+cd backend
+npm install
+# Create .env file and configure database
+npm run dev
+```
 
-### `npm run eject`
+### Frontend Setup
+```bash
+cd frontend
+npm install
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Database Setup
+```sql
+CREATE DATABASE healthcare_db;
+-- Run database setup script
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 📊 API Endpoints
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/register-options` | Get registration challenge |
+| POST | `/api/auth/register-verify` | Complete registration |
+| POST | `/api/auth/login-options` | Get login challenge |
+| POST | `/api/auth/login-verify` | Complete login |
+| GET | `/api/patient/profile` | Get patient profile |
+| GET | `/api/patient/records` | Get medical records |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🔒 Security Features
 
-## Learn More
+- No passwords stored or transmitted
+- Biometric data never leaves device
+- Phishing-resistant (origin-bound credentials)
+- JWT tokens with 15-minute expiration
+- SQL injection prevention
+- HTTPS required in production
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 📸 Screenshots
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+*(Add screenshots here)*
 
-### Code Splitting
+## 🎓 Academic Compliance
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+This project fulfills the requirements for:
+- UC-01: User Registration via WebAuthn
+- UC-02: Secure Login via WebAuthn
+- All functional and non-functional requirements
 
-### Analyzing the Bundle Size
+## 📄 License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Educational Project - MIT License
 
-### Making a Progressive Web App
+## 👨‍💻 Author
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+**W.N.S Weerakkodi**
+- Project Supervisor: Iman Weerasekara (Software Engineer, Orit Apparel Lanka)
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Submission Date:** January 31, 2026
